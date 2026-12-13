@@ -1,0 +1,667 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Jejak Usaha</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0E234E',
+        'on-primary': '#FFFFFF',
+        'navy-royal': '#1E3A8A',
+        'on-navy-royal': '#FFFFFF',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EFF6FF',
+        'on-secondary-container': '#1E40AF',
+        'tertiary': '#10B981',
+        'on-tertiary': '#002113',
+        'tertiary-container': '#ECFDF5',
+        'on-tertiary-container': '#065F46',
+        'canvas': '#FFFFFF',
+        'on-canvas': '#0E234E',
+        'surface': '#FFFFFF',
+        'on-surface': '#0E234E',
+        'surface-variant': '#F1F5F9',
+        'on-surface-variant': '#475569',
+        'muted': '#64748B',
+        'outline': '#BFDBFE',
+        'outline-strong': '#93C5FD',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#991B1B',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body style="background-color: #F4F7FB; background-image: url(&#34;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 1440 1024&#39; preserveAspectRatio=&#39;xMidYMid slice&#39;%3E%3Cdefs%3E%3Cfilter id=&#39;blurDeep&#39; x=&#39;-25%25&#39; y=&#39;-25%25&#39; width=&#39;150%25&#39; height=&#39;150%25&#39;%3E%3CfeGaussianBlur stdDeviation=&#39;28&#39;/%3E%3C/filter%3E%3Cfilter id=&#39;blurMid&#39; x=&#39;-15%25&#39; y=&#39;-15%25&#39; width=&#39;130%25&#39; height=&#39;130%25&#39;%3E%3CfeGaussianBlur stdDeviation=&#39;12&#39;/%3E%3C/filter%3E%3ClinearGradient id=&#39;gIndigo&#39; x1=&#39;0%25&#39; y1=&#39;0%25&#39; x2=&#39;100%25&#39; y2=&#39;100%25&#39;%3E%3Cstop offset=&#39;0%25&#39; stop-color=&#39;%236366F1&#39; stop-opacity=&#39;0.20&#39;/%3E%3Cstop offset=&#39;100%25&#39; stop-color=&#39;%233B82F6&#39; stop-opacity=&#39;0.06&#39;/%3E%3C/linearGradient%3E%3ClinearGradient id=&#39;gTeal&#39; x1=&#39;100%25&#39; y1=&#39;0%25&#39; x2=&#39;0%25&#39; y2=&#39;100%25&#39;%3E%3Cstop offset=&#39;0%25&#39; stop-color=&#39;%2310B981&#39; stop-opacity=&#39;0.18&#39;/%3E%3Cstop offset=&#39;100%25&#39; stop-color=&#39;%2306B6D4&#39; stop-opacity=&#39;0.05&#39;/%3E%3C/linearGradient%3E%3ClinearGradient id=&#39;gAmber&#39; x1=&#39;0%25&#39; y1=&#39;100%25&#39; x2=&#39;100%25&#39; y2=&#39;0%25&#39;%3E%3Cstop offset=&#39;0%25&#39; stop-color=&#39;%23F59E0B&#39; stop-opacity=&#39;0.14&#39;/%3E%3Cstop offset=&#39;100%25&#39; stop-color=&#39;%23FB923C&#39; stop-opacity=&#39;0.04&#39;/%3E%3C/linearGradient%3E%3ClinearGradient id=&#39;gCyan&#39; x1=&#39;0%25&#39; y1=&#39;0%25&#39; x2=&#39;100%25&#39; y2=&#39;100%25&#39;%3E%3Cstop offset=&#39;0%25&#39; stop-color=&#39;%2306B6D4&#39; stop-opacity=&#39;0.18&#39;/%3E%3Cstop offset=&#39;100%25&#39; stop-color=&#39;%232563EB&#39; stop-opacity=&#39;0.06&#39;/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg filter=&#39;url(%23blurDeep)&#39;%3E%3Ccircle cx=&#39;180&#39; cy=&#39;170&#39; r=&#39;270&#39; fill=&#39;url(%23gIndigo)&#39;/%3E%3Ccircle cx=&#39;1260&#39; cy=&#39;200&#39; r=&#39;300&#39; fill=&#39;url(%23gTeal)&#39;/%3E%3Cellipse cx=&#39;760&#39; cy=&#39;520&#39; rx=&#39;350&#39; ry=&#39;210&#39; transform=&#39;rotate(-16 760 520)&#39; fill=&#39;url(%23gCyan)&#39;/%3E%3Ccircle cx=&#39;280&#39; cy=&#39;860&#39; r=&#39;280&#39; fill=&#39;url(%23gAmber)&#39;/%3E%3Ccircle cx=&#39;1190&#39; cy=&#39;850&#39; r=&#39;270&#39; fill=&#39;url(%23gIndigo)&#39;/%3E%3C/g%3E%3Cg filter=&#39;url(%23blurMid)&#39;%3E%3Crect x=&#39;90&#39; y=&#39;310&#39; width=&#39;290&#39; height=&#39;170&#39; rx=&#39;85&#39; transform=&#39;rotate(-24 235 395)&#39; fill=&#39;url(%23gTeal)&#39;/%3E%3Crect x=&#39;970&#39; y=&#39;110&#39; width=&#39;320&#39; height=&#39;150&#39; rx=&#39;75&#39; transform=&#39;rotate(18 1130 185)&#39; fill=&#39;url(%23gAmber)&#39;/%3E%3Cpath d=&#39;M-60 670 C 260 520, 540 790, 880 610 S 1280 470, 1520 650 L 1520 1060 L -60 1060 Z&#39; fill=&#39;url(%23gCyan)&#39;/%3E%3Ccircle cx=&#39;540&#39; cy=&#39;230&#39; r=&#39;115&#39; fill=&#39;%23818CF8&#39; fill-opacity=&#39;0.14&#39;/%3E%3Ccircle cx=&#39;620&#39; cy=&#39;305&#39; r=&#39;85&#39; fill=&#39;%2334D399&#39; fill-opacity=&#39;0.12&#39;/%3E%3Crect x=&#39;840&#39; y=&#39;630&#39; width=&#39;250&#39; height=&#39;250&#39; rx=&#39;68&#39; transform=&#39;rotate(28 965 755)&#39; fill=&#39;url(%23gIndigo)&#39;/%3E%3C/g%3E%3C/svg%3E&#34;), linear-gradient(180deg, #F8FAFC 0%, #EEF4FF 50%, #F1F5F9 100%); background-size: cover, 100% 100%; background-repeat: no-repeat, no-repeat; background-attachment: fixed, scroll;" class="text-on-canvas font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sleek Floating Top Navigation Bar -->
+  <header class="sticky top-0 z-30 pt-4 pb-3 px-6 lg:px-8">
+    <nav aria-label="Navigasi Utama" style="background-color: #102A5C; background-image: linear-gradient(90deg, #0E234E 0%, #153370 50%, #1E40AF 100%);" class="max-w-7xl mx-auto text-white border border-blue-400/30 shadow-lg rounded-xl px-5 py-3 flex items-center justify-between gap-4">
+      <a href="dashboard.html" class="flex items-center gap-2.5 shrink-0">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0B1E45" stroke="#60A5FA" stroke-opacity="0.45"></rect>
+          <path d="M8 21L13.5 14.5L18 18L24 10" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="24" cy="10" r="2.5" fill="#60A5FA"></circle>
+        </svg>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-white tracking-tight">Jejak Usaha</span>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-1">
+        <a href="dashboard.html" aria-current="page" class="px-3.5 py-2 rounded-md bg-white text-navy-royal font-label text-label-lg shadow-sm">
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </a>
+        <a href="catat_transaksi.html" class="px-3.5 py-2 rounded-md text-blue-100 hover:text-white hover:bg-white/15 font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Catat Transaksi</span>
+        </a>
+        <a href="rekap_bulanan.html" class="px-3.5 py-2 rounded-md text-blue-100 hover:text-white hover:bg-white/15 font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Rekap Bulanan</span>
+        </a>
+        <a href="kalkulator_hpp.html" class="px-3.5 py-2 rounded-md text-blue-100 hover:text-white hover:bg-white/15 font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Kalkulator HPP</span>
+        </a>
+        <a href="kelayakan_bank.html" class="px-3.5 py-2 rounded-md text-blue-100 hover:text-white hover:bg-white/15 font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Kelayakan Bank</span>
+        </a>
+        <a href="laporan_pdf.html" class="px-3.5 py-2 rounded-md text-blue-100 hover:text-white hover:bg-white/15 font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Laporan PDF</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <span id="sync-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 bg-tertiary-container text-on-tertiary-container px-3 py-1.5 rounded-full font-label text-label-md">
+          <span class="w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
+          <span data-design-text-token="label-md">Tersinkronisasi</span>
+        </span>
+        <div id="user-avatar" class="w-9 h-9 rounded-full bg-secondary text-on-secondary border border-blue-300/35 flex items-center justify-center font-label text-label-md cursor-pointer" title="Klik untuk Keluar">..</div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-6 lg:px-8 py-5 flex flex-col gap-6">
+
+    <!-- Top Control Strip (Inside Dashboard Frame) -->
+    <section aria-label="Kontrol Outlet dan Aksi Cepat" class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div id="outlet-tablist" role="tablist" aria-label="Filter Outlet" class="inline-flex flex-wrap items-center bg-surface border border-navy-royal p-1.5 rounded-md gap-1">
+        <span class="px-4 py-2 text-muted font-label text-label-lg">Memuat outlet...</span>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="rekap_bulanan.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 bg-surface text-on-surface border border-navy-royal px-4 py-2.5 rounded-md font-label text-label-lg hover:bg-surface-variant transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+          <span data-design-text-token="label-lg">Input Rekap Bulanan</span>
+        </a>
+        <a href="catat_transaksi.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" style="background-color: #0E234E; background-image: linear-gradient(135deg, #0E234E 0%, #153370 50%, #1E40AF 100%);" class="inline-flex items-center justify-center gap-2 text-white shadow-md px-5 py-2.5 rounded-md font-label text-label-lg hover:brightness-110 transition-all duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Catat Harian</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Asymmetric Bento Grid (5 + 3 + 4 = 12 Columns) -->
+    <section aria-label="Ringkasan Keuangan" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+      <!-- Hero Dark Navy Card (Spanning 5 Columns) -->
+      <article data-component-id="card-navy-hero" data-component-type="card" data-component-variant="filled" style="background-color: #102A5C; background-image: linear-gradient(135deg, #0E234E 0%, #153370 50%, #1E40AF 100%);" class="lg:col-span-5 text-white border border-blue-400/30 shadow-xl rounded-xl p-6 flex flex-col justify-between gap-4">
+        <div class="flex flex-col items-start text-left gap-3">
+          <div class="w-10 h-10 rounded-md bg-white/10 border border-white/15 text-blue-200 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_balance_wallet</span>
+          </div>
+          <header class="flex flex-col items-start gap-0.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-blue-100 uppercase tracking-wider">Laba Bersih Periode Ini</span>
+            <h1 id="hero-title" data-design-text-token="title-lg" class="font-title text-title-lg text-white">Laba Bersih Outlet</h1>
+          </header>
+
+          <div class="flex flex-col items-start gap-1.5">
+            <div class="flex flex-wrap items-center justify-start gap-2.5">
+              <p id="hero-profit" data-design-text-token="display-md" class="font-display text-display-md text-white tabular-nums">Rp0</p>
+              <span id="hero-growth" data-design-text-token="label-md" class="inline-flex items-center gap-1 bg-tertiary-container text-on-tertiary-container px-2.5 py-1 rounded-full font-label text-label-md tabular-nums shrink-0">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">trending_up</span>
+                Aktif
+              </span>
+            </div>
+            <p id="hero-sub" data-design-text-token="body-md" class="font-body text-body-md text-blue-100">Belum ada transaksi tercatat</p>
+          </div>
+        </div>
+
+        <div class="bg-white/10 border border-white/15 rounded-md p-4 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-white">Peluang Disetujui Bank</span>
+            <span id="bank-score-badge" data-design-text-token="label-md" class="font-label text-label-md bg-tertiary-container text-on-tertiary-container px-2.5 py-0.5 rounded-full tabular-nums">Siap Dinilai</span>
+          </div>
+          <div class="w-full h-2.5 bg-blue-950/60 rounded-full overflow-hidden">
+            <div id="bank-score-bar" class="h-full bg-tertiary rounded-full w-1/3 transition-all duration-300"></div>
+          </div>
+          <div class="flex items-center justify-between text-blue-100">
+            <span id="bank-limit-text" data-design-text-token="label-md" class="font-label text-label-md">Estimasi Limit: Rp0</span>
+            <a href="kelayakan_bank.html" class="font-label text-label-md text-white underline hover:text-tertiary">Simulasi →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Two Stacked Primary Display KPI Cards (Spanning 3 Columns) -->
+      <div class="lg:col-span-3 flex flex-col gap-5">
+        <article data-component-id="card-navy-hero" data-component-type="card" data-component-variant="filled" style="background-color: #102A5C; background-image: linear-gradient(135deg, #0E234E 0%, #153370 50%, #1E40AF 100%);" class="flex-1 text-white border border-blue-400/30 shadow-lg rounded-xl p-5 flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="w-10 h-10 rounded-md bg-white/10 border border-white/15 text-blue-200 flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">payments</span>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-tertiary-container bg-tertiary-container px-2.5 py-0.5 rounded-full tabular-nums">Masuk</span>
+          </div>
+          <div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-blue-100">Total Omzet</p>
+            <p id="kpi-omzet" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-white tabular-nums mt-0.5">Rp0</p>
+          </div>
+          <svg viewBox="0 0 180 36" class="w-full h-8 overflow-visible" aria-hidden="true">
+            <polyline id="sparkline-omzet" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="4,28 90,28 176,28"></polyline>
+            <circle id="sparkdot-omzet" cx="176" cy="28" r="3.5" fill="#60A5FA"></circle>
+          </svg>
+        </article>
+
+        <article data-component-id="card-navy-hero" data-component-type="card" data-component-variant="filled" style="background-color: #102A5C; background-image: linear-gradient(135deg, #0E234E 0%, #153370 50%, #1E40AF 100%);" class="flex-1 text-white border border-blue-400/30 shadow-lg rounded-xl p-5 flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="w-10 h-10 rounded-md bg-white/10 border border-white/15 text-blue-200 flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">receipt_long</span>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-blue-100 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-full tabular-nums">Keluar</span>
+          </div>
+          <div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-blue-100">Total Pengeluaran</p>
+            <p id="kpi-expense" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-white tabular-nums mt-0.5">Rp0</p>
+          </div>
+          <svg viewBox="0 0 180 36" class="w-full h-8 overflow-visible" aria-hidden="true">
+            <polyline id="sparkline-expense" fill="none" stroke="#93C5FD" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="4,28 90,28 176,28"></polyline>
+            <circle id="sparkdot-expense" cx="176" cy="28" r="3.5" fill="#93C5FD"></circle>
+          </svg>
+        </article>
+      </div>
+
+      <!-- Interactive Cashflow Analytics Card (Spanning 4 Columns - Dinamis sesuai data asli!) -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="lg:col-span-4 bg-surface text-on-surface border border-navy-royal rounded-xl p-6 flex flex-col justify-between gap-4">
+        <header class="flex items-start justify-between gap-2">
+          <div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Arus Kas 3 Bulan</h2>
+            <p id="chart-unit-label" data-design-text-token="label-md" class="font-label text-label-md text-muted">Pemasukan vs. Pengeluaran (Rp)</p>
+          </div>
+          <div class="flex items-center gap-3 text-label-md font-label">
+            <span class="inline-flex items-center gap-1.5 text-on-surface-variant"><span class="w-2.5 h-2.5 rounded-sm bg-secondary"></span>Masuk</span>
+            <span class="inline-flex items-center gap-1.5 text-on-surface-variant"><span class="w-2.5 h-2.5 rounded-sm bg-primary"></span>Keluar</span>
+          </div>
+        </header>
+
+        <div class="relative flex-1 flex flex-col justify-end pt-4">
+          <div id="chart-tooltip" class="hidden absolute top-0 right-0 bg-primary text-on-primary px-3 py-1.5 rounded-md text-label-md font-label tabular-nums z-10 shadow-md"></div>
+          <svg id="cashflow-svg" viewBox="0 0 320 190" class="w-full h-48 overflow-visible" role="img" aria-label="Grafik Arus Kas 3 Bulan">
+            <!-- Horizontal grid lines -->
+            <line x1="36" y1="20" x2="310" y2="20" stroke="#E2E8F0" stroke-width="1"></line>
+            <line x1="36" y1="65" x2="310" y2="65" stroke="#E2E8F0" stroke-width="1"></line>
+            <line x1="36" y1="110" x2="310" y2="110" stroke="#E2E8F0" stroke-width="1"></line>
+            <line x1="36" y1="155" x2="310" y2="155" stroke="#CBD5E1" stroke-width="1"></line>
+            <!-- Y Axis labels (Dinamis) -->
+            <text id="y-label-3" x="0" y="24" fill="#64748B" font-size="10" font-family="Plus Jakarta Sans">0</text>
+            <text id="y-label-2" x="0" y="69" fill="#64748B" font-size="10" font-family="Plus Jakarta Sans">0</text>
+            <text id="y-label-1" x="0" y="114" fill="#64748B" font-size="10" font-family="Plus Jakarta Sans">0</text>
+            <text id="y-label-0" x="14" y="159" fill="#64748B" font-size="10" font-family="Plus Jakarta Sans">0</text>
+
+            <!-- Bulan 1 -->
+            <g id="bar-group-0" class="chart-bar-group cursor-pointer" data-label="Belum ada data">
+              <rect id="bar-in-0" x="58" y="155" width="24" height="0" rx="6" fill="#2563EB"></rect>
+              <rect id="bar-out-0" x="86" y="155" width="24" height="0" rx="6" fill="#0E234E"></rect>
+              <text id="bar-month-0" x="84" y="175" text-anchor="middle" fill="#475569" font-size="11" font-weight="600" font-family="Plus Jakarta Sans">-</text>
+            </g>
+
+            <!-- Bulan 2 -->
+            <g id="bar-group-1" class="chart-bar-group cursor-pointer" data-label="Belum ada data">
+              <rect id="bar-in-1" x="148" y="155" width="24" height="0" rx="6" fill="#2563EB"></rect>
+              <rect id="bar-out-1" x="176" y="155" width="24" height="0" rx="6" fill="#0E234E"></rect>
+              <text id="bar-month-1" x="174" y="175" text-anchor="middle" fill="#475569" font-size="11" font-weight="600" font-family="Plus Jakarta Sans">-</text>
+            </g>
+
+            <!-- Bulan 3 -->
+            <g id="bar-group-2" class="chart-bar-group cursor-pointer" data-label="Belum ada data">
+              <rect id="bar-in-2" x="238" y="155" width="24" height="0" rx="6" fill="#2563EB"></rect>
+              <rect id="bar-out-2" x="266" y="155" width="24" height="0" rx="6" fill="#0E234E"></rect>
+              <text id="bar-month-2" x="264" y="175" text-anchor="middle" fill="#0E234E" font-size="11" font-weight="700" font-family="Plus Jakarta Sans">-</text>
+            </g>
+
+            <!-- Net Profit Trendline -->
+            <polyline id="profit-trendline" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="84,155 174,155 264,155"></polyline>
+            <circle id="profit-dot-0" cx="84" cy="155" r="4" fill="#FFFFFF" stroke="#10B981" stroke-width="2.5"></circle>
+            <circle id="profit-dot-1" cx="174" cy="155" r="4" fill="#FFFFFF" stroke="#10B981" stroke-width="2.5"></circle>
+            <circle id="profit-dot-2" cx="264" cy="155" r="4.5" fill="#10B981" stroke="#FFFFFF" stroke-width="2"></circle>
+          </svg>
+        </div>
+      </article>
+    </section>
+
+    <!-- Bottom Row: Recent Transactions (8 cols) + HPP & Loan Readiness Widget (4 cols) -->
+    <section aria-label="Aktivitas Terbaru dan Status Kelayakan" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="lg:col-span-8 bg-surface text-on-surface border border-navy-royal rounded-xl p-6 flex flex-col gap-4">
+        <header class="flex items-center justify-between gap-3">
+          <div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Transaksi Terbaru</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted">Catatan harian tersinkronisasi dari outlet terdaftar</p>
+          </div>
+          <a href="catat_transaksi.html" class="font-label text-label-lg text-secondary hover:underline">+ Tambah Catatan</a>
+        </header>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline text-muted font-label text-label-md">
+                <th class="py-3 pr-4">Tanggal</th>
+                <th class="py-3 pr-4">Outlet</th>
+                <th class="py-3 pr-4">Keterangan</th>
+                <th class="py-3 pr-4">Kategori</th>
+                <th class="py-3 text-right">Nominal</th>
+              </tr>
+            </thead>
+            <tbody id="tx-tbody" class="divide-y divide-outline font-body text-body-md">
+              <tr>
+                <td colspan="5" class="py-6 text-center text-muted">Belum ada transaksi. Klik "+ Catat Harian" untuk mulai mencatat.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-4 bg-surface text-on-surface border border-navy-royal rounded-xl p-6 flex flex-col justify-between gap-5">
+        <header class="flex items-center justify-between gap-2">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Kesehatan HPP &amp; Kredit</h2>
+          <span class="material-symbols-outlined text-secondary text-[22px]" aria-hidden="true">verified</span>
+        </header>
+
+        <div class="flex flex-col gap-3">
+          <div class="bg-canvas border border-outline rounded-md p-4 flex items-center justify-between gap-3">
+            <div>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-muted">Rata-rata Margin HPP</p>
+              <p id="avg-hpp-margin" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums mt-0.5">0% <span class="text-label-md font-label text-muted">Belum dihitung</span></p>
+            </div>
+            <a href="kalkulator_hpp.html" class="px-3 py-1.5 rounded-md bg-surface border border-outline font-label text-label-md text-on-surface hover:bg-surface-variant">Hitung HPP</a>
+          </div>
+
+          <div class="bg-canvas border border-outline rounded-md p-4 flex items-center justify-between gap-3">
+            <div>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-muted">Skor Kesiapan Bank</p>
+              <p id="bank-readiness-score" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums mt-0.5">- / 100</p>
+            </div>
+            <a href="kelayakan_bank.html" class="px-3 py-1.5 rounded-md bg-secondary text-on-secondary font-label text-label-md hover:bg-navy-royal">Cek Limit</a>
+          </div>
+        </div>
+
+        <footer class="pt-1">
+          <a href="laporan_pdf.html" style="background-color: #0E234E; background-image: linear-gradient(135deg, #0E234E 0%, #153370 50%, #1E40AF 100%);" class="w-full inline-flex items-center justify-center gap-2 text-white shadow-md px-4 py-3 rounded-md font-label text-label-lg hover:brightness-110 transition-all duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg">Buka Laporan Siap-Ajukan</span>
+          </a>
+        </footer>
+      </article>
+
+    </section>
+  </main>
+
+  <script src="assets/app-core.js"></script>
+  <script>
+    let daftarOutletUser = [];
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      // 1. Cek sesi login
+      const sesi = await cekSesiLogin();
+      if (!sesi) return;
+
+      // 2. Pasang tooltip hover untuk grafik
+      const tooltip = document.getElementById('chart-tooltip');
+      document.querySelectorAll('.chart-bar-group').forEach((g) => {
+        g.addEventListener('mouseenter', () => {
+          tooltip.textContent = g.getAttribute('data-label');
+          tooltip.classList.remove('hidden');
+        });
+        g.addEventListener('mouseleave', () => {
+          tooltip.classList.add('hidden');
+        });
+      });
+
+      // 3. Ubah Avatar & Nama Pemilik di pojok kanan atas
+      const avatar = document.getElementById('user-avatar');
+      if (avatar && sesi.nama_lengkap) {
+        const inisial = sesi.nama_lengkap.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+        avatar.textContent = inisial;
+        avatar.title = sesi.nama_lengkap + ' (Klik untuk Keluar)';
+        avatar.addEventListener('click', () => {
+          if (confirm('Keluar dari akun ' + sesi.nama_lengkap + '?')) {
+            logoutAkun();
+          }
+        });
+      }
+
+      // 4. Render HANYA toko yang didaftarkan user ke dalam #outlet-tablist
+      daftarOutletUser = sesi.outlets || [];
+      renderTabToko();
+    });
+
+    function renderTabToko() {
+      const tablist = document.getElementById('outlet-tablist');
+      if (!tablist) return;
+
+      tablist.innerHTML = '';
+
+      if (daftarOutletUser.length > 1) {
+        const btnAll = buatTombolTab('all', 'Semua Toko (Gabungan)', true);
+        tablist.appendChild(btnAll);
+      }
+
+      daftarOutletUser.forEach((outlet, idx) => {
+        const isFirstAndSingle = (daftarOutletUser.length === 1 && idx === 0);
+        const label = `${outlet.nama_outlet} - ${outlet.kategori_usaha}`;
+        const btn = buatTombolTab(outlet.id, label, isFirstAndSingle);
+        tablist.appendChild(btn);
+      });
+
+      const btnTambah = document.createElement('button');
+      btnTambah.type = 'button';
+      btnTambah.className = 'px-3.5 py-2 rounded-sm text-secondary hover:bg-secondary-container font-label text-label-lg transition-colors duration-state-change inline-flex items-center gap-1';
+      btnTambah.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span><span>Tambah Toko</span>';
+      btnTambah.addEventListener('click', tambahTokoBaru);
+      tablist.appendChild(btnTambah);
+
+      const defaultId = daftarOutletUser.length === 1 ? daftarOutletUser[0].id : 'all';
+      if (daftarOutletUser.length >= 1) {
+        localStorage.setItem('active_outlet_id', daftarOutletUser[0].id);
+      }
+      muatDataDashboard(defaultId);
+    }
+
+    function buatTombolTab(storeId, labelText, isActive) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      btn.setAttribute('data-store', storeId);
+      btn.className = isActive
+        ? 'store-tab px-4 py-2 rounded-sm bg-gradient-to-r from-primary to-navy-royal text-white shadow-sm font-label text-label-lg transition-all duration-state-change'
+        : 'store-tab px-4 py-2 rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-variant font-label text-label-lg transition-all duration-state-change';
+      btn.innerHTML = `<span>${labelText}</span>`;
+
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.store-tab').forEach(t => {
+          t.setAttribute('aria-selected', 'false');
+          t.className = 'store-tab px-4 py-2 rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-variant font-label text-label-lg transition-all duration-state-change';
+        });
+        btn.setAttribute('aria-selected', 'true');
+        btn.className = 'store-tab px-4 py-2 rounded-sm bg-gradient-to-r from-primary to-navy-royal text-white shadow-sm font-label text-label-lg transition-all duration-state-change';
+
+        if (storeId !== 'all') {
+          localStorage.setItem('active_outlet_id', storeId);
+        }
+        muatDataDashboard(storeId);
+      });
+
+      return btn;
+    }
+
+    async function tambahTokoBaru() {
+      const namaToko = prompt('Masukkan Nama Toko / Outlet Baru:');
+      if (!namaToko || !namaToko.trim()) return;
+      const kategori = prompt('Masukkan Kategori Usaha (contoh: Kuliner / F&B, Retail, Jasa):', 'Kuliner / F&B');
+      if (!kategori) return;
+
+      const fd = new FormData();
+      fd.append('nama_outlet', namaToko.trim());
+      fd.append('kategori_usaha', kategori.trim());
+
+      const res = await fetch('api/data.php?action=add_outlet', { method: 'POST', body: fd });
+      const data = await res.json();
+      if (data.status === 'success') {
+        alert('Outlet "' + namaToko + '" berhasil ditambahkan!');
+        location.reload();
+      }
+    }
+
+    function formatRingkasSumbuY(val) {
+      if (val >= 1000000) return (val / 1000000).toFixed(val % 1000000 === 0 ? 0 : 1) + 'jt';
+      if (val >= 1000) return Math.round(val / 1000) + 'rb';
+      return Math.round(val).toString();
+    }
+
+    function updateGrafikArusKas(listTx) {
+      const namaBulanSingkat = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      const now = new Date();
+      
+      // Siapkan 3 slot bulan terakhir (2 bulan lalu, 1 bulan lalu, bulan ini)
+      const slots = [];
+      for (let i = 2; i >= 0; i--) {
+        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        const ym = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+        slots.push({
+          ym: ym,
+          label: namaBulanSingkat[d.getMonth()],
+          masuk: 0,
+          keluar: 0
+        });
+      }
+
+      // Kelompokkan transaksi asli ke dalam masing-masing bulan
+      listTx.forEach(t => {
+        if (!t.tanggal) return;
+        const ymTx = t.tanggal.substring(0, 7); // Format YYYY-MM
+        const target = slots.find(s => s.ym === ymTx);
+        if (target) {
+          const nom = parseFloat(t.nominal) || 0;
+          if (t.jenis === 'Pemasukan') target.masuk += nom;
+          else target.keluar += nom;
+        }
+      });
+
+      // Cari nilai tertinggi untuk skala sumbu Y
+      let maxVal = 0;
+      slots.forEach(s => {
+        if (s.masuk > maxVal) maxVal = s.masuk;
+        if (s.keluar > maxVal) maxVal = s.keluar;
+      });
+      if (maxVal === 0) maxVal = 100000; // Skala default Rp100rb jika masih kosong
+
+      // Update label sumbu Y (garis dasar y=155, garis atas y=20 -> tinggi maksimal 135px)
+      document.getElementById('y-label-3').textContent = formatRingkasSumbuY(maxVal);
+      document.getElementById('y-label-2').textContent = formatRingkasSumbuY(maxVal * 0.67);
+      document.getElementById('y-label-1').textContent = formatRingkasSumbuY(maxVal * 0.33);
+      document.getElementById('y-label-0').textContent = '0';
+
+      const baseY = 155;
+      const maxHeight = 135;
+      const xCenters = [84, 174, 264];
+      const trendPoints = [];
+      const sparkMasukPoints = [];
+      const sparkKeluarPoints = [];
+      const sparkX = [4, 90, 176];
+
+      slots.forEach((s, idx) => {
+        const hMasuk = Math.round((s.masuk / maxVal) * maxHeight);
+        const hKeluar = Math.round((s.keluar / maxVal) * maxHeight);
+        const laba = Math.max(0, s.masuk - s.keluar);
+        const hLaba = Math.round((laba / maxVal) * maxHeight);
+
+        const rectIn = document.getElementById('bar-in-' + idx);
+        const rectOut = document.getElementById('bar-out-' + idx);
+        const txtMonth = document.getElementById('bar-month-' + idx);
+        const group = document.getElementById('bar-group-' + idx);
+
+        rectIn.setAttribute('y', baseY - hMasuk);
+        rectIn.setAttribute('height', hMasuk);
+
+        rectOut.setAttribute('y', baseY - hKeluar);
+        rectOut.setAttribute('height', hKeluar);
+
+        txtMonth.textContent = s.label;
+        group.setAttribute('data-label', `${s.label}: Masuk Rp${Math.round(s.masuk).toLocaleString('id-ID')} • Keluar Rp${Math.round(s.keluar).toLocaleString('id-ID')}`);
+
+        // Titik garis hijau tren laba bersih
+        const dotY = baseY - hLaba;
+        const dot = document.getElementById('profit-dot-' + idx);
+        dot.setAttribute('cy', dotY);
+        trendPoints.push(`${xCenters[idx]},${dotY}`);
+
+        // Update mini sparkline di kartu KPI
+        const spInY = 30 - Math.round((s.masuk / maxVal) * 24);
+        const spOutY = 30 - Math.round((s.keluar / maxVal) * 24);
+        sparkMasukPoints.push(`${sparkX[idx]},${spInY}`);
+        sparkKeluarPoints.push(`${sparkX[idx]},${spOutY}`);
+        if (idx === 2) {
+          document.getElementById('sparkdot-omzet').setAttribute('cy', spInY);
+          document.getElementById('sparkdot-expense').setAttribute('cy', spOutY);
+        }
+      });
+
+      document.getElementById('profit-trendline').setAttribute('points', trendPoints.join(' '));
+      document.getElementById('sparkline-omzet').setAttribute('points', sparkMasukPoints.join(' '));
+      document.getElementById('sparkline-expense').setAttribute('points', sparkKeluarPoints.join(' '));
+    }
+
+    async function muatDataDashboard(outletId) {
+      const formatRp = (angka) => 'Rp' + Math.round(angka).toLocaleString('id-ID');
+
+      if (outletId === 'all') {
+        document.getElementById('hero-title').textContent = 'Total Laba Bersih Gabungan';
+      } else {
+        const toko = daftarOutletUser.find(o => String(o.id) === String(outletId));
+        document.getElementById('hero-title').textContent = toko ? `Laba Bersih — ${toko.nama_outlet}` : 'Laba Bersih Outlet';
+      }
+
+      try {
+        const res = await fetch('api/data.php?action=get_summary&outlet_id=' + outletId);
+        const data = await res.json();
+
+        let totalMasuk = 0;
+        let totalKeluar = 0;
+        const listTx = data.transaksi || [];
+
+        listTx.forEach(t => {
+          const nom = parseFloat(t.nominal) || 0;
+          if (t.jenis === 'Pemasukan') totalMasuk += nom;
+          else totalKeluar += nom;
+        });
+
+        // Perbarui Grafik Arus Kas 3 Bulan & Sparkline sesuai transaksi asli
+        updateGrafikArusKas(listTx);
+
+        const labaBersih = totalMasuk - totalKeluar;
+        const marginPersen = totalMasuk > 0 ? ((labaBersih / totalMasuk) * 100).toFixed(1) : 0;
+
+        document.getElementById('hero-profit').textContent = formatRp(labaBersih);
+        document.getElementById('kpi-omzet').textContent = formatRp(totalMasuk);
+        document.getElementById('kpi-expense').textContent = formatRp(totalKeluar);
+        document.getElementById('hero-sub').textContent = listTx.length > 0
+          ? `Margin bersih ${marginPersen}% dari ${listTx.length} transaksi tercatat`
+          : 'Belum ada transaksi tercatat pada outlet ini';
+
+        const estLimit = Math.max(0, labaBersih * 3);
+        document.getElementById('bank-limit-text').textContent = 'Estimasi Limit: ' + formatRp(estLimit);
+        if (totalMasuk > 0) {
+          document.getElementById('bank-score-badge').textContent = marginPersen >= 20 ? 'Layak KUR' : 'Perlu Optimasi';
+          document.getElementById('bank-score-bar').style.width = Math.min(95, Math.max(25, marginPersen * 2)) + '%';
+          document.getElementById('bank-readiness-score').textContent = Math.min(95, Math.round(50 + Number(marginPersen))) + ' / 100';
+        } else {
+          document.getElementById('bank-score-badge').textContent = 'Siap Dinilai';
+          document.getElementById('bank-score-bar').style.width = '10%';
+          document.getElementById('bank-readiness-score').textContent = '- / 100';
+        }
+
+        const hppList = data.hpp || [];
+        if (hppList.length > 0) {
+          const avgMargin = (hppList.reduce((acc, item) => acc + Number(item.margin_persen), 0) / hppList.length).toFixed(1);
+          document.getElementById('avg-hpp-margin').innerHTML = `${avgMargin}% <span class="text-label-md font-label text-on-tertiary-container">Sehat</span>`;
+        }
+
+        const tbody = document.getElementById('tx-tbody');
+        if (listTx.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-muted">Belum ada transaksi tercatat. Klik "+ Catat Harian" untuk mulai mencatat.</td></tr>';
+        } else {
+          tbody.innerHTML = listTx.slice(0, 6).map(t => {
+            const isMasuk = t.jenis === 'Pemasukan';
+            return `
+              <tr>
+                <td class="py-3.5 pr-4 text-muted tabular-nums whitespace-nowrap">${t.tanggal}</td>
+                <td class="py-3.5 pr-4 font-label text-on-surface">${t.nama_outlet}</td>
+                <td class="py-3.5 pr-4 text-on-surface">${t.catatan || t.kategori}</td>
+                <td class="py-3.5 pr-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full ${isMasuk ? 'bg-tertiary-container text-on-tertiary-container' : 'bg-secondary-container text-on-secondary-container'} font-label text-label-md">${t.kategori}</span></td>
+                <td class="py-3.5 text-right font-label ${isMasuk ? 'text-on-tertiary-container' : 'text-on-surface'} tabular-nums whitespace-nowrap">${isMasuk ? '+' : '-'}${formatRp(t.nominal)}</td>
+              </tr>
+            `;
+          }).join('');
+        }
+
+        localStorage.setItem('ringkasan_keuangan', JSON.stringify({
+          totalMasuk,
+          totalKeluar,
+          labaBersih,
+          jumlahTransaksi: listTx.length,
+          hppList
+        }));
+      } catch (err) {
+        console.log('Mode offline aktif.');
+      }
+    }
+  </script>
+</body></html>
